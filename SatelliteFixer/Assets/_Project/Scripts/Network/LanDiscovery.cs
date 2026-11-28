@@ -173,14 +173,42 @@ namespace SatelliteFixer.Network
         /// </summary>
         public static List<string> GetLocalIPv4Addresses()
         {
+            // Only adapters with a default gateway that are not virtual (Hyper-V/WSL "vEthernet", VMs).
+            // Their addresses are not reachable from the Quest and only confuse the person typing them.
             var addresses = new List<string>();
-            foreach (var (address, _) in GetLocalIPv4Networks())
+            foreach (var (address, _) in GetLocalIPv4Networks(reachableOnly: true))
                 addresses.Add(address.ToString());
+
+            if (addresses.Count == 0)
+            {
+                foreach (var (address, _) in GetLocalIPv4Networks())
+                    addresses.Add(address.ToString());
+            }
 
             return addresses;
         }
 
-        static IEnumerable<(IPAddress address, IPAddress mask)> GetLocalIPv4Networks()
+        static readonly string[] k_VirtualAdapterHints = { "vEthernet", "Hyper-V", "Virtual", "VMware", "VirtualBox", "WSL", "Loopback" };
+
+        static bool IsLikelyReachable(NetworkInterface networkInterface, IPInterfaceProperties properties)
+        {
+            foreach (var hint in k_VirtualAdapterHints)
+            {
+                if (networkInterface.Name.IndexOf(hint, StringComparison.OrdinalIgnoreCase) >= 0
+                    || networkInterface.Description.IndexOf(hint, StringComparison.OrdinalIgnoreCase) >= 0)
+                    return false;
+            }
+
+            foreach (var gateway in properties.GatewayAddresses)
+            {
+                if (gateway.Address.AddressFamily == AddressFamily.InterNetwork && !gateway.Address.Equals(IPAddress.Any))
+                    return true;
+            }
+
+            return false;
+        }
+
+        static IEnumerable<(IPAddress address, IPAddress mask)> GetLocalIPv4Networks(bool reachableOnly = false)
         {
             NetworkInterface[] interfaces;
             try
@@ -198,7 +226,11 @@ namespace SatelliteFixer.Network
                     || networkInterface.NetworkInterfaceType == NetworkInterfaceType.Loopback)
                     continue;
 
-                foreach (var unicast in networkInterface.GetIPProperties().UnicastAddresses)
+                var properties = networkInterface.GetIPProperties();
+                if (reachableOnly && !IsLikelyReachable(networkInterface, properties))
+                    continue;
+
+                foreach (var unicast in properties.UnicastAddresses)
                 {
                     if (unicast.Address.AddressFamily == AddressFamily.InterNetwork && unicast.IPv4Mask != null)
                         yield return (unicast.Address, unicast.IPv4Mask);
