@@ -135,6 +135,9 @@ SatteliteFixer/                    repo root: README, CLAUDE.md, LICENSE, concep
 - **In the editor:** open *Window → Multiplayer → Multiplayer Play Mode* and activate a virtual
   player. The main editor becomes the operator, the virtual player the astronaut. Press Play
   in the `Lobby` scene.
+- **With a PC headset (Rift S, Quest Link):** give the main editor the player tag `Astronaut` and the
+  virtual player the tag `Operator` (tags in the Multiplayer Play Mode / Play Mode Scenarios window),
+  so the editor that owns the headset plays the astronaut.
 - **Quest + PC:** both in the same network. Start the PC build first; the Quest finds it
   automatically. If discovery is blocked, a keypad opens in the VR lobby after 10 seconds
   (or via *IP manuell eingeben*); type the IP shown in the PC lobby and press *Verbinden*.

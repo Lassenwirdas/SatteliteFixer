@@ -40,7 +40,15 @@ namespace SatelliteFixer.Session
             if (editorOverride == RoleOverride.Astronaut)
                 return AppRole.Astronaut;
 
-            // With Multiplayer Play Mode the main editor hosts and every virtual player is an astronaut.
+            // A Multiplayer Play Mode tag "Astronaut" or "Operator" picks the role, e.g. to play the astronaut
+            // with a PC headset in the main editor. string.Join accepts the tags as a string or a list.
+            var tags = string.Join("|", Unity.Multiplayer.PlayMode.CurrentPlayer.ReadOnlyTags());
+            if (tags.IndexOf(nameof(AppRole.Astronaut), StringComparison.OrdinalIgnoreCase) >= 0)
+                return AppRole.Astronaut;
+            if (tags.IndexOf(nameof(AppRole.Operator), StringComparison.OrdinalIgnoreCase) >= 0)
+                return AppRole.Operator;
+
+            // Without a tag the main editor hosts and every virtual player is an astronaut.
             return Unity.Multiplayer.PlayMode.CurrentPlayer.IsMainEditor ? AppRole.Operator : AppRole.Astronaut;
 #else
             return Application.platform == RuntimePlatform.Android ? AppRole.Astronaut : AppRole.Operator;

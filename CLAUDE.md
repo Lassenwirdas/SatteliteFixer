@@ -37,7 +37,9 @@ the source of truth for scope, components and work packages (APs). See `README.m
   Locomotion is climbing along handles (XRI `ClimbInteractable`), gravity is 0.
 - **Roles:** PC app = **operator** = network **host**; Quest app = **astronaut** = **client**.
   The role follows the platform (Android → astronaut). In the editor, Multiplayer Play Mode's main
-  editor is the operator and virtual players are astronauts; `-sfRole operator|astronaut` overrides.
+  editor is the operator and virtual players are astronauts, unless a player has the MPPM tag
+  `Astronaut` or `Operator` (e.g. main editor = astronaut with a PC headset); `-sfRole operator|astronaut`
+  overrides in builds.
 - **Scenes** (`Assets/_Project/Scenes`): `Lobby` (shared, PC canvas or XR rig per role),
   `Operator` (PC only) and `Astronaut` (VR only). Satellites are not scenes: `SatelliteSpawner`
   loads the prefab of the chosen `SatelliteDefinition` at runtime.

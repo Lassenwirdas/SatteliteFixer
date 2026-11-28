@@ -1,4 +1,7 @@
 {
-  "PlayerTags": [],
+  "PlayerTags": [
+    "Operator",
+    "Astronaut"
+  ],
   "version": "6000.6.6f1"
 }
