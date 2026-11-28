@@ -143,6 +143,27 @@ SatteliteFixer/                    repo root: README, CLAUDE.md, LICENSE, concep
   (or via *IP manuell eingeben*); type the IP shown in the PC lobby and press *Verbinden*.
 - **Automated:** see the smoke test command in `CLAUDE.md`.
 
+### Connection troubleshooting
+
+The **operator PC (host)** must accept incoming UDP packets; the astronaut side only connects out.
+
+1. **Is the host running?** The operator console shows `[Network] Host started on port 7777.`, and
+   `Get-NetUDPEndpoint -LocalPort 7777` (PowerShell, on the operator PC) lists an entry.
+2. **Network profile "Private"** on the operator PC (Settings → Network & Internet → the connected
+   network → Network profile type). On a "Public" network Windows ignores rules made for private
+   networks, including the one Unity's firewall prompt creates.
+3. **Firewall rule** on the operator PC (admin PowerShell), if the network has to stay public:
+   `New-NetFirewallRule -DisplayName "SatelliteFixer" -Direction Inbound -Protocol UDP -LocalPort 7777,47777 -Action Allow -Profile Any`
+4. **No block rule for Unity:** if Windows' prompt was closed or denied, it created block rules for
+   the Unity Editor, which beat any allow rule. Check
+   `Get-NetFirewallApplicationFilter -Program "*Unity.exe" | Get-NetFirewallRule` for `Action: Block`.
+5. **Right IP:** use the IP shown in the PC lobby (or `ipconfig` → WLAN/Ethernet adapter), not a
+   `vEthernet`/WSL address. Both devices should share the first three blocks (e.g. `192.168.178.x`).
+
+Automatic discovery additionally needs incoming UDP 47777 on the **astronaut** side. If that machine's
+firewall can't be changed (e.g. a company laptop running the astronaut in the editor), use the IP keypad.
+`ping` may fail even when the game connection works; the keypad connection is what counts.
+
 ### Getting started
 
 1. Clone the repo.
