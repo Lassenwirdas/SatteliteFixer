@@ -56,9 +56,11 @@ the source of truth for scope, components and work packages (APs). See `README.m
   Netcode's scene management is off; the state travels as JSON in named messages
   (`NetcodeGameStateSync`), not via NetworkObjects. Host → client: the full state on every change
   (clock 2×/s); client → host: events only. No positions are synced.
-- **Finding the host:** `LanDiscovery` UDP broadcast on port 47777 (game port 7777); fallback
-  `-sfHost <ip>` or `Session.ConnectTo`. On site, bring an own router or hotspot (school Wi-Fi may
-  block device-to-device traffic).
+- **Finding the host:** `LanDiscovery` UDP broadcast on port 47777 (game port 7777). On Android it
+  holds a Wi-Fi multicast lock; the `CHANGE_WIFI_MULTICAST_STATE` permission is added by the build hook
+  `AndroidManifestPermissions`. Fallback in the VR lobby: the `IpKeypad` opens after 10 s without a host
+  (or via its button), the astronaut types the IP shown in the PC lobby. Builds also accept `-sfHost <ip>`.
+  On site, bring an own router or hotspot (school Wi-Fi may block device-to-device traffic).
 - **Communication:** verbal, same room, no in-game voice chat.
 - **Content:** real ESA satellites with models from ESA SciFleet (https://scifleet.esa.int/).
   Content is data-driven via ScriptableObjects (`SatelliteDefinition`, `SensorDefinition`,
@@ -72,7 +74,6 @@ Settle these with the team, and don't guess them in code:
 - Which network the DLR School Lab allows (own router vs. hotspot).
 - Concrete faults and repair tasks per satellite, and the actual repair interactions
   (the `RepairAction` enum is a placeholder).
-- Manual IP entry in VR (keypad) as discovery fallback.
 - Separate build profiles for PC and Quest (currently one scene list with all three scenes).
 - Controllers vs. hand tracking.
 - See issue #4 for the full list.
@@ -98,7 +99,12 @@ Settle these with the team, and don't guess them in code:
   `SatelliteFixer.exe -batchmode -nographics -sfRole operator -sfSmokeTest -logFile host.log` and the
   same with `-sfRole astronaut` (uses LAN discovery; add `-sfHost 127.0.0.1` to skip it). Both must log
   `[SmokeTest] PASS`. `-sfSmokeMissionSeconds 30` on the operator leaves time to kill and restart the
-  astronaut to test the reconnect.
+  astronaut to test the reconnect. `-sfNoDiscovery -sfSmokeKeypad 127.0.0.1` on the astronaut tests the
+  IP keypad: it presses the real keypad buttons once the keypad opens.
+- Don't place the XR Interaction Simulator in our scenes. XRI instantiates it automatically in editor
+  play mode (XRI project settings, editor only), and a placed one would also run in Quest builds.
+  The operator removes it at runtime (`Session.RemoveXRSimulators`), otherwise it grabs mouse and
+  keyboard and the PC UI can't be used.
 - Builds and editor upgrades rewrite unrelated settings (`preloadedAssets` in ProjectSettings, URP
   configs, GraphicsSettings, DefaultVolumeProfile). Don't commit that churn unless it is intended.
 - Never commit `SatelliteFixer/Library/`, `Temp/`, `Logs/`, `obj/`, `Build*/` or
