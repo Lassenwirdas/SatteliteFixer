@@ -1,7 +1,10 @@
+using System.Collections.Generic;
+using SatelliteFixer.Astronaut;
 using SatelliteFixer.Core;
 using SatelliteFixer.Operator;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace SatelliteFixer.Session
 {
@@ -14,6 +17,9 @@ namespace SatelliteFixer.Session
     {
         public const string Flag = "-sfSmokeTest";
         public const string MissionSecondsArgument = "-sfSmokeMissionSeconds";
+
+        /// <summary>Astronaut: types this address on the IP keypad once it opens, e.g. with <c>-sfNoDiscovery</c>.</summary>
+        public const string KeypadArgument = "-sfSmokeKeypad";
 
         [SerializeField, Tooltip("Session under test.")]
         Session m_Session;
@@ -29,6 +35,7 @@ namespace SatelliteFixer.Session
         bool m_SawDebrief;
         bool m_Finished;
         bool m_LastPaused;
+        string m_KeypadInput;
         float m_PhaseSince;
         ScenarioPhase m_LastPhase = ScenarioPhase.Lobby;
 
@@ -45,7 +52,41 @@ namespace SatelliteFixer.Session
                 m_Timeout = Mathf.Max(m_Timeout, missionSeconds + 60f);
             }
 
+            m_KeypadInput = CommandLine.GetValue(KeypadArgument);
             Debug.Log($"[SmokeTest] Running as {m_Session.Role}.");
+        }
+
+        void TypeOnKeypad()
+        {
+            // Press the real keypad buttons once it opens, to test the button wiring and the manual connect.
+            var keypad = FindFirstObjectByType<IpKeypad>();
+            if (keypad == null || !keypad.IsOpen)
+                return;
+
+            var buttons = new Dictionary<string, Button>();
+            foreach (var button in keypad.GetComponentsInChildren<Button>())
+                buttons[button.name] = button;
+
+            Debug.Log($"[SmokeTest] Typing {m_KeypadInput} on the keypad.");
+            foreach (var character in m_KeypadInput)
+            {
+                if (!buttons.TryGetValue($"Key {character}", out var key))
+                {
+                    Finish(false, $"keypad has no key '{character}'");
+                    return;
+                }
+
+                key.onClick.Invoke();
+            }
+
+            if (!buttons.TryGetValue("Key Connect", out var connect))
+            {
+                Finish(false, "keypad has no connect key");
+                return;
+            }
+
+            connect.onClick.Invoke();
+            m_KeypadInput = null;
         }
 
         void Update()
@@ -58,6 +99,9 @@ namespace SatelliteFixer.Session
                 Finish(false, $"timeout in phase {m_LastPhase}, scene {SceneManager.GetActiveScene().name}");
                 return;
             }
+
+            if (!string.IsNullOrEmpty(m_KeypadInput))
+                TypeOnKeypad();
 
             var state = m_Session.Sync.LatestState;
             if (state == null)

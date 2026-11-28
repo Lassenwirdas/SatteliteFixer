@@ -128,6 +128,7 @@ SatteliteFixer/                    repo root: README, CLAUDE.md, LICENSE, concep
   - `SatelliteSpawner` spawns the model of the current satellite.
   - `RepairableSensor` sits on a sensor of the model. It reacts to faults and sends repair actions, e.g. from an XRI interactable.
   - `AstronautStatusView` shows connection and mission status in VR.
+  - `IpKeypad` lets the astronaut enter the host's IP in the VR lobby if discovery fails.
 
 ### Testing host and client
 
@@ -135,8 +136,8 @@ SatteliteFixer/                    repo root: README, CLAUDE.md, LICENSE, concep
   player. The main editor becomes the operator, the virtual player the astronaut. Press Play
   in the `Lobby` scene.
 - **Quest + PC:** both in the same network. Start the PC build first; the Quest finds it
-  automatically. If discovery is blocked, enter the PC's IP (shown in the PC lobby) as
-  *Fixed Host Address* on the `Session` prefab and rebuild the Quest app (an IP keypad in VR is still open).
+  automatically. If discovery is blocked, a keypad opens in the VR lobby after 10 seconds
+  (or via *IP manuell eingeben*); type the IP shown in the PC lobby and press *Verbinden*.
 - **Automated:** see the smoke test command in `CLAUDE.md`.
 
 ### Getting started

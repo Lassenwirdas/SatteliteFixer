@@ -1,5 +1,7 @@
 using SatelliteFixer.Network;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 using UnityEngine.XR.Management;
 
 namespace SatelliteFixer.Session
@@ -14,6 +16,9 @@ namespace SatelliteFixer.Session
     {
         /// <summary>Command line argument to skip discovery and connect to a fixed host, e.g. <c>-sfHost 192.168.0.10</c>.</summary>
         public const string HostArgument = "-sfHost";
+
+        /// <summary>Command line flag to turn discovery off, e.g. to test the manual IP keypad.</summary>
+        public const string NoDiscoveryFlag = "-sfNoDiscovery";
 
         const float k_SwitchAddressAfterSeconds = 6f;
 
@@ -66,6 +71,7 @@ namespace SatelliteFixer.Session
 
         void OnDestroy()
         {
+            SceneManager.sceneLoaded -= OnOperatorSceneLoaded;
             if (Instance == this)
                 Instance = null;
         }
@@ -75,6 +81,8 @@ namespace SatelliteFixer.Session
             if (Role == AppRole.Operator)
             {
                 StopXR();
+                StartCoroutine(RemoveXRSimulatorsNextFrame());
+                SceneManager.sceneLoaded += OnOperatorSceneLoaded;
                 if (m_Sync.StartHost())
                     m_Discovery.StartAdvertising(m_Sync.Port);
             }
@@ -87,6 +95,10 @@ namespace SatelliteFixer.Session
                 if (!string.IsNullOrEmpty(fixedAddress))
                 {
                     ConnectTo(fixedAddress);
+                }
+                else if (CommandLine.HasFlag(NoDiscoveryFlag))
+                {
+                    Debug.Log("[Session] Discovery disabled, waiting for a manual address.");
                 }
                 else
                 {
@@ -120,6 +132,29 @@ namespace SatelliteFixer.Session
                 Debug.LogWarning($"[Session] Host {address} announces port {port}, but this app uses {m_Sync.Port}.");
 
             ConnectTo(address);
+        }
+
+        void OnOperatorSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            RemoveXRSimulators();
+        }
+
+        static System.Collections.IEnumerator RemoveXRSimulatorsNextFrame()
+        {
+            // The simulator is spawned by an AfterSceneLoad callback, which may run after Start.
+            RemoveXRSimulators();
+            yield return null;
+            RemoveXRSimulators();
+        }
+
+        static void RemoveXRSimulators()
+        {
+            // XRI spawns its simulator automatically in editor play mode (XRI project settings). On the operator
+            // it would grab mouse and keyboard to steer a simulated headset, so the PC UI could not be used.
+            foreach (var simulator in FindObjectsByType<XRInteractionSimulator>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                Destroy(simulator.gameObject);
+            foreach (var simulator in FindObjectsByType<XRDeviceSimulator>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                Destroy(simulator.gameObject);
         }
 
         static void StopXR()
