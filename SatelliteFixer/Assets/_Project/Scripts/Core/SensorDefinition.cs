@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace SatelliteFixer.Core
@@ -24,10 +25,14 @@ namespace SatelliteFixer.Core
         [SerializeField, Tooltip("Unit of the sensor reading, e.g. V, °C, °/s.")]
         string m_Unit;
 
+        [SerializeField, Tooltip("Measured values (e.g. gyroscope X, Y, Z), in the order the sensor model computes them.")]
+        List<SensorChannel> m_Channels = new List<SensorChannel>();
+
         public string Id => m_Id;
         public string DisplayName => m_DisplayName;
         public string HandbookText => m_HandbookText;
         public Vector2 NominalRange => m_NominalRange;
         public string Unit => m_Unit;
+        public IReadOnlyList<SensorChannel> Channels => m_Channels;
     }
 }

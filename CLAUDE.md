@@ -91,6 +91,16 @@ Settle these with the team, and don't guess them in code:
 - Code style follows the template scripts: `m_` prefix for private fields,
   `[SerializeField, Tooltip(...)]`, and XML `<summary>` on public types and members.
 - Gameplay code must not call a network API directly. Go through `GameStateSync`.
+- **Sensor layer** (`Scripts/Core/Sensors`, concept in `docs/spiellogik-game-state-sync.md`):
+  interactive parts are `SatelliteComponent`s with one integer value (`Report` = player action,
+  `Apply` = from the network); a `SatelliteSensor` computes its channel values (e.g. gyroscope X/Y/Z)
+  with a `SensorModel` from its input parts and the disturbances faults set (`SetDisturbance`), plus a
+  display state per channel. The model is a pure function, so Quest displays and host telemetry compute
+  the same numbers; only part values are synced. The satellite root has a `SatelliteRig`: its part list
+  order is the network index, rebuild it with the context menu *Collect Components and Sensors*.
+  VR glue lives in `Scripts/Astronaut/Sensors` (wheel, button and cable-port adapters, `SensorDisplay`).
+  Ready-made modules: `Assets/_Project/Prefabs/SensorModules`; try them in `Scenes/SensorTestbed`
+  (disturbances live-editable on its `SensorDisturbanceInjector`).
 - The `Session` prefab (`Assets/_Project/Prefabs/Session.prefab`) holds NetworkManager, sync,
   discovery and the host components and lives in DontDestroyOnLoad. Every scene has a
   `Session Bootstrap` that spawns it if missing, so any scene can be played directly.
