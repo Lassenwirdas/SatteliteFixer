@@ -1,76 +1,59 @@
-using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
+using UnityEngine;
+using TMPro;
 public class WheelRotation : MonoBehaviour
 {
+    [SerializeField] private TMP_Text speedDisplay;
     [Header("Wheel Settings")]
-    [SerializeField] private XRGrabInteractable grabInteractable;
-    [SerializeField] private Vector3 rotationAxis = Vector3.forward;
     [SerializeField] private Renderer wheelRenderer;
+    [SerializeField] private Vector3 rotationAxis = Vector3.forward;
 
-    private Transform handTransform;
-    private Vector3 previousHandDirection;
+    [Header("Speed Settings")]
+    [SerializeField] private float[] speedPresets = { 30f, 60f, 90f };
+    [SerializeField] private int currentSpeedIndex = 0;
+
+    private Vector3 rotationCenter;
     private Vector3 worldRotationAxis;
+    private float currentSpeed;
 
     private void Start()
     {
-        enabled = false;
-    }
-
-    public void OnGrab(SelectEnterEventArgs args) {
-
-        enabled = true;
-
-        handTransform = args.interactorObject.GetAttachTransform(grabInteractable);
-
+        rotationCenter = wheelRenderer.bounds.center;
         worldRotationAxis = transform.TransformDirection(rotationAxis).normalized;
-
-        UpdateHandDirection();
-
-    }
-
-    public void OnRelease(SelectExitEventArgs args)
-    {
-        handTransform = null;
-
-        enabled = false;
+        currentSpeed = speedPresets[currentSpeedIndex];
+        UpdateSpeedDisplay();
     }
 
     private void Update()
     {
-        if (handTransform == null)
-            return;
-
-        Vector3 currentDirection = GetHandDirection();
-
-        if (currentDirection.sqrMagnitude < 0.001f)
-            return;
-
-        if (previousHandDirection.sqrMagnitude > 0.001f)
-        {
-
-            float angle = Vector3.SignedAngle(
-                previousHandDirection,
-                currentDirection,
-                worldRotationAxis
-            );
-
-            transform.RotateAround( wheelRenderer.bounds.center,worldRotationAxis, angle);
-        }
-
-        previousHandDirection = currentDirection;
+        transform.RotateAround(
+            rotationCenter,
+            worldRotationAxis,
+            currentSpeed * Time.deltaTime
+        );
     }
 
-   private Vector3 GetHandDirection() {
-        Vector3 wheelCenter = wheelRenderer.bounds.center;
-        Vector3 handOffset = handTransform.position - wheelCenter;
-
-        return Vector3.ProjectOnPlane(handOffset, worldRotationAxis).normalized;
-    }
-
-    private void UpdateHandDirection()
+    private void UpdateSpeedDisplay()
     {
-        previousHandDirection = GetHandDirection();
+        speedDisplay.text = currentSpeed.ToString("0");
+    }
+    public void IncreaseSpeed()
+    {
+        currentSpeedIndex = Mathf.Min(
+            currentSpeedIndex + 1,
+            speedPresets.Length - 1
+        );
+        currentSpeed = speedPresets[currentSpeedIndex];
+        UpdateSpeedDisplay();
+    }
+
+    public void DecreaseSpeed()
+    {
+        currentSpeedIndex = Mathf.Max(
+            currentSpeedIndex - 1,
+            0
+        );
+        currentSpeed = speedPresets[currentSpeedIndex];
+        UpdateSpeedDisplay();
     }
 }
