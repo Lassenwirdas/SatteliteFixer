@@ -9,10 +9,10 @@ public class TiltingDPad : MonoBehaviour
     [SerializeField] private float animationSpeed = 10f;
 
     [Header("Pivot Orientations")]
-    [SerializeField] private Vector3 upDownOrientation =
-        new Vector3(-90f, -90f, 90f);
-
     [SerializeField] private Vector3 leftRightOrientation =
+        new Vector3(-90f, 0, 90f);
+
+    [SerializeField] private Vector3 upDownOrientation =
         new Vector3(-90f, 0f, 0f);
 
     private Quaternion neutralRotation;
@@ -24,35 +24,35 @@ public class TiltingDPad : MonoBehaviour
     {
         neutralRotation = transform.localRotation;
 
-        upDownAxis =
-            Quaternion.Euler(upDownOrientation) * Vector3.right;
-
         leftRightAxis =
+            Quaternion.Euler(leftRightOrientation) * Vector3.right;
+
+        upDownAxis =
             Quaternion.Euler(
                 0f,
-                leftRightOrientation.y,
-                leftRightOrientation.z
+                upDownOrientation.y,
+                upDownOrientation.z
             ) * Vector3.right;
     }
 
     public void PressUp()
     {
-        Tilt(leftRightAxis, tiltAngle);
+        Tilt(upDownAxis, tiltAngle);
     }
 
     public void PressDown()
     {
-        Tilt(leftRightAxis, -tiltAngle);
+        Tilt(upDownAxis, -tiltAngle);
     }
 
     public void PressLeft()
     {
-        Tilt(upDownAxis, -tiltAngle);
+        Tilt(leftRightAxis, -tiltAngle);
     }
 
     public void PressRight()
     {
-        Tilt(upDownAxis, tiltAngle);
+        Tilt(leftRightAxis, tiltAngle);
     }
 
     public void ReturnToCenter()
