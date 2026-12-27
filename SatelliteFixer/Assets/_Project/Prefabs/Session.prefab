@@ -108,7 +108,7 @@ MonoBehaviour:
     Address: 127.0.0.1
     Port: 7777
     WebSocketPath: /
-    ServerListenAddress: 
+    ServerListenAddress: 127.0.0.1
     ClientBindPort: 0
   DebugSimulator:
     PacketDelayMS: 0
@@ -128,6 +128,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SatelliteFixer.Network.NetcodeGameStateSync
   m_Port: 7777
   m_ReconnectInterval: 2
+  m_DisconnectTimeoutMs: 5000
 --- !u!114 &5670713468791634386
 MonoBehaviour:
   m_ObjectHideFlags: 0
