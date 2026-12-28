@@ -17,6 +17,8 @@ MonoBehaviour:
   m_Mission: "NASA / ESA \u2013 Hubble Space Telescope"
   m_HandbookText: Das Hubble-Weltraumteleskop beobachtet seit 1990 das Universum aus der Erdumlaufbahn.
   m_ModelPrefab: {fileID: 6822017314428465320, guid: ee3661273cc8f1e448e8ec14cbefb96d, type: 3}
+  m_SpawnPosition: {x: 2.529, y: -7.595, z: 6.232}
+  m_SpawnRotation: {x: 0, y: 30, z: 0}
   m_Sensors: []
   m_PossibleFaults:
   - {fileID: 11400000, guid: bbc5bfa4a85625943bf29d56dfdbc1cf, type: 2}
