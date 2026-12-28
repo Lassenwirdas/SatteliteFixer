@@ -17,5 +17,7 @@ MonoBehaviour:
   m_Mission: "ESA \u2013 Mars Express"
   m_HandbookText: "Mars Express umkreist seit 2003 den Mars und kartiert seine Oberfl\xE4che und Atmosph\xE4re."
   m_ModelPrefab: {fileID: 2156052983634744555, guid: bda61b50c3ea2254db0913ae4b8a8245, type: 3}
+  m_SpawnPosition: {x: -0.19, y: 0.315, z: -0.732}
+  m_SpawnRotation: {x: 0, y: 0, z: 0}
   m_Sensors: []
   m_PossibleFaults: []

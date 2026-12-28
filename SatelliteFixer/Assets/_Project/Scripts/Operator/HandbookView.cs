@@ -41,7 +41,10 @@ namespace SatelliteFixer.Operator
                 if (sensor == null)
                     continue;
 
-                text.AppendLine($"<b>{sensor.DisplayName}</b> (nominal {sensor.NominalRange.x} to {sensor.NominalRange.y} {sensor.Unit})");
+                var range = string.IsNullOrEmpty(sensor.NominalRange)
+                    ? string.Empty
+                    : $" ({sensor.NominalRange})";
+                text.AppendLine($"<b>{sensor.DisplayName}</b>{range}");
                 text.AppendLine(sensor.HandbookText);
             }
 

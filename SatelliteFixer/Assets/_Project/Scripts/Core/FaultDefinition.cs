@@ -33,5 +33,17 @@ namespace SatelliteFixer.Core
         public string OperatorSymptom => m_OperatorSymptom;
         public string RepairInstruction => m_RepairInstruction;
         public RepairAction RequiredAction => m_RequiredAction;
+        public virtual string CreateInitialPayload()
+        {
+            return string.Empty;
+        }
+
+
+        [ContextMenu("Test Roll")]
+        void TestRoll()
+        {
+            Debug.Log($"[{name}] {CreateInitialPayload()}", this);
+        }
     }
+
 }

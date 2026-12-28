@@ -3,10 +3,6 @@ using UnityEngine;
 
 namespace SatelliteFixer.Core
 {
-    /// <summary>
-    /// A sensor or component type that can be mounted on a satellite (e.g. star tracker, magnetometer).
-    /// Shared by both apps: the operator sees its data and handbook entry, the astronaut sees and repairs its model.
-    /// </summary>
     [CreateAssetMenu(menuName = "SatelliteFixer/Sensor", fileName = "Sensor")]
     public class SensorDefinition : ScriptableObject
     {
@@ -20,7 +16,7 @@ namespace SatelliteFixer.Core
         string m_HandbookText;
 
         [SerializeField, Tooltip("Normal value range shown in the operator's sensor data view.")]
-        Vector2 m_NominalRange;
+        string m_NominalRange;
 
         [SerializeField, Tooltip("Unit of the sensor reading, e.g. V, °C, °/s.")]
         string m_Unit;
@@ -31,7 +27,7 @@ namespace SatelliteFixer.Core
         public string Id => m_Id;
         public string DisplayName => m_DisplayName;
         public string HandbookText => m_HandbookText;
-        public Vector2 NominalRange => m_NominalRange;
+        public string NominalRange => m_NominalRange;
         public string Unit => m_Unit;
         public IReadOnlyList<SensorChannel> Channels => m_Channels;
     }

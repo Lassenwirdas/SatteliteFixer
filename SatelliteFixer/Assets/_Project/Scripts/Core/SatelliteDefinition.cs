@@ -25,6 +25,12 @@ namespace SatelliteFixer.Core
         [SerializeField, Tooltip("Satellite model (from ESA SciFleet) spawned in the VR scene.")]
         GameObject m_ModelPrefab;
 
+        [SerializeField, Tooltip("Position of the model relative to the satellite anchor in the VR scene. Keep a climbing handle within arm's reach of the player start: climbing is the only way to move.")]
+        Vector3 m_SpawnPosition;
+
+        [SerializeField, Tooltip("Rotation (Euler angles) of the model relative to the satellite anchor.")]
+        Vector3 m_SpawnRotation;
+
         [SerializeField, Tooltip("Sensors mounted on this satellite.")]
         List<SensorDefinition> m_Sensors = new List<SensorDefinition>();
 
@@ -36,6 +42,8 @@ namespace SatelliteFixer.Core
         public string Mission => m_Mission;
         public string HandbookText => m_HandbookText;
         public GameObject ModelPrefab => m_ModelPrefab;
+        public Vector3 SpawnPosition => m_SpawnPosition;
+        public Quaternion SpawnRotation => Quaternion.Euler(m_SpawnRotation);
         public IReadOnlyList<SensorDefinition> Sensors => m_Sensors;
         public IReadOnlyList<FaultDefinition> PossibleFaults => m_PossibleFaults;
 

@@ -109,6 +109,8 @@ namespace SatelliteFixer.Astronaut
                 m_OnFaulty.Invoke();
             else
                 m_OnRepaired.Invoke();
+            foreach (var f in state.faults)
+                Debug.Log($"[Astronaut received] {f.faultId} ({f.sensorId}): {f.payloadJson}");
         }
     }
 }

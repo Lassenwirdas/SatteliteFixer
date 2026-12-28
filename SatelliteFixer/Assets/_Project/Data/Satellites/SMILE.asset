@@ -17,5 +17,7 @@ MonoBehaviour:
   m_Mission: "ESA / CAS \u2013 SMILE"
   m_HandbookText: SMILE untersucht, wie der Sonnenwind auf das Magnetfeld der Erde trifft.
   m_ModelPrefab: {fileID: 1081670829705579021, guid: ba3ccaa97cb75fb4d98ddce04b5ede82, type: 3}
+  m_SpawnPosition: {x: 1.157, y: 0.924, z: -1.42}
+  m_SpawnRotation: {x: 0, y: 30, z: 0}
   m_Sensors: []
   m_PossibleFaults: []

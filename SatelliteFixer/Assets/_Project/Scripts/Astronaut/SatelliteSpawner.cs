@@ -58,7 +58,9 @@ namespace SatelliteFixer.Astronaut
                 return;
 
             var anchor = m_Anchor != null ? m_Anchor : transform;
-            m_SpawnedModel = Instantiate(satellite.ModelPrefab, anchor);
+            // Place it while instantiating: hinges and knobs on the model remember their pose in Awake.
+            m_SpawnedModel = Instantiate(satellite.ModelPrefab, anchor.TransformPoint(satellite.SpawnPosition),
+                anchor.rotation * satellite.SpawnRotation, anchor);
             foreach (var sensor in m_SpawnedModel.GetComponentsInChildren<RepairableSensor>(true))
                 sensor.Initialize(m_Sync);
         }

@@ -776,9 +776,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SatelliteFixer.Astronaut.SatelliteSpawner
   m_Sync: {fileID: 0}
   m_Satellites:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 2d70ca081934c2e47a7da06e3923a8b6, type: 2}
+  - {fileID: 11400000, guid: fb4a3722098fbe24d8bb2804a5d470fe, type: 2}
+  - {fileID: 11400000, guid: 63d0f1837d669dd47b02aed2e7072045, type: 2}
   m_Anchor: {fileID: 1717943135}
 --- !u!4 &1717943135
 Transform:
