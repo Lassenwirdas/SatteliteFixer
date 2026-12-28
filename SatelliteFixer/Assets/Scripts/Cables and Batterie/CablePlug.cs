@@ -14,6 +14,13 @@ public class CablePlug : MonoBehaviour
     private CableSocket nearbySocket;
 
     private bool isConnected;
+    private CableSocket connectedSocket;
+
+    // Für den Game State (SatelliteFixer.Astronaut.CablePortAdapter): melden, wann und wo der Stecker steckt.
+    public event System.Action<CablePlug, CableSocket> Connected;
+    public event System.Action<CablePlug, CableSocket> Disconnected;
+
+    public CableSocket ConnectedSocket => connectedSocket;
 
     private void Awake()
     {
@@ -88,13 +95,32 @@ public class CablePlug : MonoBehaviour
 
     private void OnSelectEntered(SelectEnterEventArgs args)
     {
+        Disconnect();
+    }
+
+    // Steckt den Stecker ohne Hand in eine Buchse, z. B. beim Wiederherstellen nach einem Reconnect.
+    public void ConnectTo(CableSocket socket)
+    {
+        if (socket == null)
+            return;
+
+        Disconnect();
+        nearbySocket = socket;
+        ConnectToSocket();
+    }
+
+    public void Disconnect()
+    {
         if (!isConnected)
             return;
 
+        var socket = connectedSocket;
         isConnected = false;
+        connectedSocket = null;
         nearbySocket = null;
 
         rb.isKinematic = false;
+        Disconnected?.Invoke(this, socket);
     }
 
     private void ConnectToSocket()
@@ -112,6 +138,8 @@ public class CablePlug : MonoBehaviour
         rb.isKinematic = true;
 
         isConnected = true;
+        connectedSocket = nearbySocket;
+        Connected?.Invoke(this, connectedSocket);
 
 
         //WICHTIG: Für Später zum testen, ob Kabel korrekt angeschlossen sind
