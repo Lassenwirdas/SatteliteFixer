@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SatelliteFixer.Core.SensorDefinition
   m_Id: gyro
   m_DisplayName: Gyroskop (Lageregelung)
-  m_HandbookText: "Misst, wie schnell sich der Satellit um seine drei Achsen dreht. Im Normalbetrieb ist jede Drehrate 0 \xB0/s. Driftet der Satellit, gleichen die Reaktionsr\xE4der die Drehung aus: Jede Raststufe eines Rades korrigiert 0,5 \xB0/s auf seiner Achse."
+  m_HandbookText: "Misst, wie schnell sich der Satellit um seine drei Achsen dreht. Im Normalbetrieb ist jede Drehrate 0 \xB0/s und alle Reaktionsr\xE4der laufen auf der mittleren Stufe. Driftet der Satellit, gleichen die Reaktionsr\xE4der die Drehung aus: Eine Stufe schneller senkt die Drehrate der Achse um 3 \xB0/s, eine Stufe langsamer erh\xF6ht sie um 3 \xB0/s."
   m_NominalRange: {x: -1, y: 1}
   m_Unit: "\xB0/s"
   m_Channels:

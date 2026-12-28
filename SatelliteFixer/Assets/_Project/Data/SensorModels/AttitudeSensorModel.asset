@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89fc43c2435807346a6be7f8637bdf8c, type: 3}
   m_Name: AttitudeSensorModel
   m_EditorClassIdentifier: Assembly-CSharp::SatelliteFixer.Core.AttitudeSensorModel
-  m_RatePerStep: 0.5
-  m_StepsPerTurn: 24
+  m_RatePerLevel: 3
+  m_NeutralLevel: 1

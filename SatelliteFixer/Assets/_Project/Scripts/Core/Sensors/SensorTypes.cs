@@ -15,7 +15,7 @@ namespace SatelliteFixer.Core
         /// <summary>Value is 0 (off) or 1 (on).</summary>
         Switch,
 
-        /// <summary>Value is the wheel angle in steps, 0 to steps per turn - 1.</summary>
+        /// <summary>Value is the speed level of the wheel, 0 = slowest.</summary>
         Wheel,
 
         /// <summary>Value is the number of the plug in this socket, -1 if empty.</summary>

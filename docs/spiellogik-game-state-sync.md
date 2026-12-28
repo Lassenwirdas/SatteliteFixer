@@ -4,7 +4,7 @@ Stand: 21.12.2026 · Lasse Medla · Arbeitsversion (Kommentare): [Claude Doc](ht
 
 ## Kurzfassung
 
-**Empfehlung:** Die Quest meldet nur noch **Bauteilzustände** („Kabel 2 steckt in Port B“, „Rad steht auf 90°“). Der PC-Host prüft daraus die **Fehlerbedingungen**, berechnet die Telemetrie und schickt kleine, **typisierte Pakete** statt des kompletten Spielstands zurück. Der minimale Game State besteht aus fünf Teilen: Session, Missions-Setup, Bauteilzustände, Fehlerfortschritt und Uhr. Alles andere leiten beide Seiten selbst ab.
+**Empfehlung:** Die Quest meldet nur noch **Bauteilzustände** („Kabel 2 steckt in Port B“, „Rad läuft auf Stufe 2“). Der PC-Host prüft daraus die **Fehlerbedingungen**, berechnet die Telemetrie und schickt kleine, **typisierte Pakete** statt des kompletten Spielstands zurück. Der minimale Game State besteht aus fünf Teilen: Session, Missions-Setup, Bauteilzustände, Fehlerfortschritt und Uhr. Alles andere leiten beide Seiten selbst ab.
 
 Zu entscheiden sind drei Dinge:
 
@@ -82,7 +82,7 @@ Drei Regeln halten den State klein und eindeutig:
 
 1. **`missionId`** steigt mit jeder Mission. Pakete einer alten Mission werden verworfen.
 2. **Bauteile werden per Index adressiert,** nicht per String. Die Reihenfolge legt das Satelliten-Prefab fest, und beide Seiten kennen sie.
-3. **Werte sind ganze Zahlen.** Das Rad meldet den Winkel in Rasterstufen, das Kabel den Port-Index (-1 = nicht gesteckt), Schalter und Batterien 0/1. Fließkommazahlen und Rauschen entfallen, und ein Wert gilt nur dann als geändert, wenn er wirklich anders ist.
+3. **Werte sind ganze Zahlen.** Das Rad meldet seine Geschwindigkeitsstufe, das Kabel den Port-Index (-1 = nicht gesteckt), Schalter und Batterien 0/1. Fließkommazahlen und Rauschen entfallen, und ein Wert gilt nur dann als geändert, wenn er wirklich anders ist.
 
 ## Autorität: wer prüft Reparaturen
 
@@ -117,7 +117,7 @@ Neun Pakete decken den ganzen Ablauf ab. Im laufenden Spiel fließen nur `Compon
 | `DisplayUpdate` | Host → Quest | ein Display am Satelliten soll einen neuen Wert zeigen | `displayIndex`, Text (max. 8 Zeichen) | 12 B |
 | `MissionResult` | Host → Quest | Wechsel nach Debrief | Zeit, behobene Fehler, Fehlgriffe | 12 B |
 
-Entprellung auf der Quest: Ein Bauteil sendet höchstens 10 `ComponentChanged` pro Sekunde und nur bei Wertwechsel. Das Rad meldet erst, wenn es in eine neue Rasterstufe kommt (z. B. 15°). Selbst wildes Drehen bleibt damit unter 1 KB/s.
+Entprellung auf der Quest: Ein Bauteil sendet höchstens 10 `ComponentChanged` pro Sekunde und nur bei Wertwechsel. Das Rad meldet nur, wenn seine Geschwindigkeitsstufe wechselt, nicht seine Drehung.
 
 `DisplayUpdate` ist optional. Zeigt ein Display nur einen Fehlercode aus dem Setup, rechnet die Quest den Text selbst aus `MissionSetup` aus und das Paket entfällt. Nötig wird es erst bei Werten, die sich während der Mission auf dem Host ändern (z. B. ein Live-Messwert, den nur der Astronaut am Bauteil ablesen kann).
 
@@ -151,7 +151,7 @@ Ein Fehler ist eine **Bedingung über Bauteilwerte**, deren Parameter der Host p
 | --- | --- | --- | --- |
 | Taste | Anzahl Drücke (Zähler) | `VRButtonPress` | nichts, nur Zähler setzen |
 | Schalter | 0/1 | – | Stellung setzen |
-| Reaktionsrad | Winkel in Rasterstufen, z. B. 0–23 bei 15° | `WheelRotation` | Rad auf Winkel drehen |
+| Reaktionsrad | Geschwindigkeitsstufe, 0 = langsamste | `WheelRotation` | Stufe setzen |
 | Kabel-Port | Index des gesteckten Steckers, -1 = leer | `CableSocket` / `CablePlug` | Stecker einrasten lassen |
 | Batterie | 0 = entnommen, 1 = eingesetzt | Batterie-Prefab | einsetzen/entnehmen |
 | Display | wird nur angezeigt, sendet nie | Siebensegment-Display | Text aus Setup neu berechnen |
@@ -169,7 +169,7 @@ Die vorhandenen Skripte bleiben, wie sie sind. Sie rufen nur zusätzlich `compon
 | Fehler | Operator sieht | Astronaut sieht und tut | Bedingung |
 | --- | --- | --- | --- |
 | Batterie getrennt | Spannung 0 V, Schaltplan mit Port-Farben | Kabelleiste mit Ports, steckt das Kabel um | `Equals(Port B, Stecker 2)`, Belegung gewürfelt |
-| Lageregelung driftet | Lageabweichung von X°, Handbuch: „Rad um X° gegen den Uhrzeigersinn“ | Rad mit Skala, dreht | `InRange(Rad 2, Ziel ± 1 Stufe)` |
+| Lageregelung driftet | Drehrate von +3 °/s auf einer Achse, Handbuch: „eine Stufe schneller senkt die Drehrate um 3 °/s“ | Räder mit Drehzahlanzeige, stellt die Stufe per Taste | `Equals(Rad 2, Zielstufe)` |
 | Thermalfehler | nur „Thermalwarnung“, Handbuch-Tabelle Code → Tastenfolge | Code `E-47` auf dem Display am Bauteil, drückt die Tasten | `Sequence(Taste 3, Taste 1, Taste 3)`, Code gewürfelt |
 
 **Telemetrie.** Pro Satellit definiert eine Liste von Kanälen, wie sich ein Messwert aus Bauteilwerten ergibt, zum Beispiel „Bordspannung = 28 V, wenn Port B = Stecker 2, sonst 0 V“. Der Host rechnet sie bei jedem `ComponentChanged` neu. Die Operator-Ansicht (AP 1.1) liest sie lokal, übertragen wird nichts.
@@ -214,7 +214,7 @@ Diese Punkte sollte das Team vor Etappe 2 entscheiden:
 
 - [ ] Option C und Option 2 wie empfohlen übernehmen?
 - [ ] Welche Bauteilarten gibt es final? Bisher: Taste, Schalter, Reaktionsrad, Kabel-Port, Batterie, Display.
-- [ ] Raster für das Reaktionsrad: 15° (24 Stufen) oder gröber?
+- [ ] Stufen des Reaktionsrads: 3 (30/60/90, heutiges Prefab) oder mehr (der Reaktionsrad-Fehler würfelt 0–5000 in 500er-Schritten)?
 - [ ] Haben Fehlgriffe Folgen? Zum Beispiel falsches Kabel = Kurzschluss-Warnung oder Zeitstrafe, gezählt in `MissionResult`.
 - [ ] Sieht der Operator alle Fehler auf einmal oder nacheinander?
 - [ ] Startet die Paket-Schicht mit JSON pro Paket oder direkt binär mit `INetworkSerializable`?
