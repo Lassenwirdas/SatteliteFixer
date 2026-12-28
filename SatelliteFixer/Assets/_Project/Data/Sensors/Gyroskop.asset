@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3426b3cbc8b940bfa6cd92875c63fc2f, type: 3}
+  m_Name: Gyroskop
+  m_EditorClassIdentifier: Assembly-CSharp::SatelliteFixer.Core.SensorDefinition
+  m_Id: gyro
+  m_DisplayName: Gyroskop (Lageregelung)
+  m_HandbookText: "Misst, wie schnell sich der Satellit um seine drei Achsen dreht. Im Normalbetrieb ist jede Drehrate 0 \xB0/s. Driftet der Satellit, gleichen die Reaktionsr\xE4der die Drehung aus: Jede Raststufe eines Rades korrigiert 0,5 \xB0/s auf seiner Achse."
+  m_NominalRange: {x: -1, y: 1}
+  m_Unit: "\xB0/s"
+  m_Channels:
+  - m_Id: rate-x
+    m_Label: X
+    m_Unit: "\xB0/s"
+    m_Nominal: 0
+    m_WarningDeviation: 1
+    m_FaultDeviation: 2
+    m_Decimals: 1
+  - m_Id: rate-y
+    m_Label: Y
+    m_Unit: "\xB0/s"
+    m_Nominal: 0
+    m_WarningDeviation: 1
+    m_FaultDeviation: 2
+    m_Decimals: 1
+  - m_Id: rate-z
+    m_Label: Z
+    m_Unit: "\xB0/s"
+    m_Nominal: 0
+    m_WarningDeviation: 1
+    m_FaultDeviation: 2
+    m_Decimals: 1
