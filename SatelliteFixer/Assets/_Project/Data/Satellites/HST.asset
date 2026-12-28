@@ -18,4 +18,5 @@ MonoBehaviour:
   m_HandbookText: Das Hubble-Weltraumteleskop beobachtet seit 1990 das Universum aus der Erdumlaufbahn.
   m_ModelPrefab: {fileID: 334196633439700805, guid: e1f3a4da8862a6e4098a10a8ab687c26, type: 3}
   m_Sensors: []
-  m_PossibleFaults: []
+  m_PossibleFaults:
+  - {fileID: 11400000, guid: bbc5bfa4a85625943bf29d56dfdbc1cf, type: 2}

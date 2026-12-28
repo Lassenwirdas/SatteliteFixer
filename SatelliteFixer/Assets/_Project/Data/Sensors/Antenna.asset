@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3426b3cbc8b940bfa6cd92875c63fc2f, type: 3}
   m_Name: Antenna
   m_EditorClassIdentifier: Assembly-CSharp::SatelliteFixer.Core.SensorDefinition
-  m_Id: 
-  m_DisplayName: 
+  m_Id: 06
+  m_DisplayName: Antenna
   m_HandbookText: 
   m_NominalRange: {x: 0, y: 0}
   m_Unit: 
