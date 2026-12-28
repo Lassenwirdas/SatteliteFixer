@@ -75,6 +75,7 @@ namespace SatelliteFixer.Core
         public string sensorId;
 
         public FaultStatus status;
+        public string payloadJson = string.Empty;
     }
 
     /// <summary>

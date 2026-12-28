@@ -78,6 +78,7 @@ namespace SatelliteFixer.Operator
                         faultId = fault.Id,
                         sensorId = fault.AffectedSensor != null ? fault.AffectedSensor.Id : string.Empty,
                         status = FaultStatus.Active,
+                        payloadJson = fault.CreateInitialPayload(),
                     });
                 }
             });
