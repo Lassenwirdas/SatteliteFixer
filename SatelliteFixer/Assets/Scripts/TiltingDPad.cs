@@ -10,7 +10,7 @@ public class TiltingDPad : MonoBehaviour
 
     [Header("Pivot Orientations")]
     [SerializeField] private Vector3 leftRightOrientation =
-        new Vector3(-90f, 0, 90f);
+        new Vector3(0f, 90f, 0f);
 
     [SerializeField] private Vector3 upDownOrientation =
         new Vector3(-90f, 0f, 0f);

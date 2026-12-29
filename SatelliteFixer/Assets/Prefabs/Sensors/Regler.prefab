@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1982144624356672311}
+  - component: {fileID: 7253805267737838051}
   m_Layer: 0
   m_Name: Regler
   m_TagString: Untagged
@@ -25,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 1209830732592748941}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: -1.7987448, y: -0.000000047907648, z: 2.5593553}
+  m_LocalPosition: {x: -1.9066286, y: 0.00000006235993, z: 1.674}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -34,6 +35,22 @@ Transform:
   - {fileID: 6492388948758214310}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!114 &7253805267737838051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1209830732592748941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c309e4f2e813eb4b90c27d7647e79c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RotatableKnowController
+  amplitudeKnob: {fileID: 6644214681871544925}
+  periodLengthKnob: {fileID: 4559751284124567615}
+  amplitude: 0
+  periodLength: 0
 --- !u!1 &1783259051062725938
 GameObject:
   m_ObjectHideFlags: 0
@@ -270,6 +287,7 @@ MonoBehaviour:
   useRotationLimits: 1
   minRotationAngle: -135
   maxRotationAngle: 135
+  currentAngle: 0
 --- !u!1 &3892657180673304889
 GameObject:
   m_ObjectHideFlags: 0
@@ -708,6 +726,7 @@ MonoBehaviour:
   useRotationLimits: 1
   minRotationAngle: -135
   maxRotationAngle: 135
+  currentAngle: 0
 --- !u!1 &8911616400679002195
 GameObject:
   m_ObjectHideFlags: 0

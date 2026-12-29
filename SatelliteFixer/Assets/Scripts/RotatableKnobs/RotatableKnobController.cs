@@ -4,6 +4,7 @@ public class RotatableKnowController : MonoBehaviour
 {
     [SerializeField] private RotatableKnob amplitudeKnob;
     [SerializeField] private RotatableKnob periodLengthKnob;
+    [SerializeField] private Oscilloscope Oscilloscope;
     public float amplitude;
     public float periodLength;
 
@@ -15,12 +16,22 @@ public class RotatableKnowController : MonoBehaviour
     // b = periodLength
     void Update()
     {
-        float t1 = (amplitudeKnob.currentAngle - amplitudeKnob.minRotationAngle) / (amplitudeKnob.maxRotationAngle - amplitudeKnob.minRotationAngle);
-        float t2 = (periodLengthKnob.currentAngle - periodLengthKnob.minRotationAngle) / (periodLengthKnob.maxRotationAngle - periodLengthKnob.minRotationAngle);
+        float t1 = Mathf.InverseLerp(
+            amplitudeKnob.minRotationAngle,
+            amplitudeKnob.maxRotationAngle,
+            amplitudeKnob.currentAngle
+        );
 
-        amplitude = Mathf.Round((0.1f + t1 * 4.9f) * 10f) / 10f;
-        periodLength = Mathf.Round((0.5f + t2 * 7.5f) * 10f) / 10f;
-        Debug.Log("amplitude:" + amplitude);
-        Debug.Log("periodLength:" + periodLength);
+        float t2 = Mathf.InverseLerp(
+            periodLengthKnob.minRotationAngle,
+            periodLengthKnob.maxRotationAngle,
+            periodLengthKnob.currentAngle
+        );
+
+        amplitude = Mathf.Lerp(0.1f, 0.7f, t1);
+        periodLength = Mathf.Lerp(0.5f, 3f, t2);
+
+        Oscilloscope.amplitude = amplitude;
+        Oscilloscope.frequency = periodLength;
     }
 }
