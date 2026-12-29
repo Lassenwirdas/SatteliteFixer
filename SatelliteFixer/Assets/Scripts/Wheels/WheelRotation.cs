@@ -10,7 +10,7 @@ public class WheelRotation : MonoBehaviour
 
     [Header("Speed Settings")]
     [SerializeField] private float[] speedPresets = { 30f, 60f, 90f };
-    [SerializeField] private int currentSpeedIndex = 0;
+    [SerializeField] public int currentSpeedIndex = 0;
 
     private Vector3 rotationCenter;
     private Vector3 worldRotationAxis;

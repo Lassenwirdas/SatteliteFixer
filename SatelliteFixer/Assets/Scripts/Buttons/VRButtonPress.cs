@@ -9,6 +9,9 @@ public class VRButtonPress : MonoBehaviour
     [SerializeField] private Vector3 pressDirection = Vector3.down;
     [SerializeField] private float pressDistance = 0.015f;
     [SerializeField] private float movementDuration = 0.1f;
+    [Header("Interaction")]
+    [SerializeField] private bool buttonUp = true;
+    [SerializeField] public WheelRotation wheel;
 
     private Vector3 initialPosition;
     private Vector3 pressedPosition;
@@ -24,6 +27,14 @@ public class VRButtonPress : MonoBehaviour
     public void Press()
     {
         MoveButton(pressedPosition);
+        if(wheel.currentSpeedIndex < 2 && buttonUp)
+        {
+            wheel.IncreaseSpeed();
+        }
+        else if(wheel.currentSpeedIndex > 0 && !buttonUp)
+        {
+            wheel.DecreaseSpeed();
+        }
     }
 
     public void Release()
