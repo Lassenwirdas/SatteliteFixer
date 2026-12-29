@@ -16,8 +16,8 @@ public class RotatableKnob : MonoBehaviour
 
     [Header("Rotation Limits")]
     [SerializeField] private bool useRotationLimits = true;
-    [SerializeField] private float minRotationAngle = -135f;
-    [SerializeField] private float maxRotationAngle = 135f;
+    [SerializeField] public float minRotationAngle = -135f;
+    [SerializeField] public float maxRotationAngle = 135f;
 
     private Transform controllerTransform;
 
@@ -25,7 +25,7 @@ public class RotatableKnob : MonoBehaviour
     private Vector3 worldRotationAxis;
     private Vector3 previousDirection;
 
-    private float currentAngle;
+    public float currentAngle;
 
     private void Awake()
     {
@@ -96,7 +96,6 @@ public class RotatableKnob : MonoBehaviour
             transform.rotation =
                 Quaternion.AngleAxis(currentAngle, worldRotationAxis)
                 * startRotation;
-
             previousDirection = direction;
         }
     }
